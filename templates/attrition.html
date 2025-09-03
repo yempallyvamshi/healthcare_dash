@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">📉 Attrition Dashboard</h2>
+
+<!-- KPI Cards -->
+<div class="row mb-4">
+  <div class="col-md-3"><div class="kpi">Total Attritions: {{ total_attritions }}</div></div>
+  <div class="col-md-3"><div class="kpi">Avg Tenure (months): {{ avg_tenure }}</div></div>
+  <div class="col-md-3"><div class="kpi">On Notice: {{ on_notice }}</div></div>
+  <div class="col-md-3"><div class="kpi">Resigned: {{ resigned }}</div></div>
+</div>
+
+<!-- Charts -->
+<div class="row">
+  <div class="col-md-6"><div class="card p-3">{{ chart1|safe }}</div></div>
+  <div class="col-md-6"><div class="card p-3">{{ chart2|safe }}</div></div>
+</div>
+<div class="row mt-4">
+  <div class="col-md-6"><div class="card p-3">{{ chart3|safe }}</div></div>
+  <div class="col-md-6"><div class="card p-3">{{ chart4|safe }}</div></div>
+</div>
+
+<!-- Table -->
+<div class="row mt-4">
+  <div class="col-md-12">
+    <h4>Attrition Details</h4>
+    <div class="table-responsive">{{ table|safe }}</div>
+    <a href="/download/attrition" class="btn btn-success btn-sm mt-2">⬇ Download Excel</a>
+  </div>
+</div>
+{% endblock %}

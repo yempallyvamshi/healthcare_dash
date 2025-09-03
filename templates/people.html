@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">👥 People Dashboard</h2>
+
+<form method="get" class="mb-4">
+  <label class="fw-bold">Select Location:</label>
+  <select name="location" onchange="this.form.submit()">
+      <option value="All" {% if location=='All' %}selected{% endif %}>All</option>
+      <option value="Hyderabad" {% if location=='Hyderabad' %}selected{% endif %}>Hyderabad</option>
+      <option value="Chennai" {% if location=='Chennai' %}selected{% endif %}>Chennai</option>
+      <option value="Bangalore" {% if location=='Bangalore' %}selected{% endif %}>Bangalore</option>
+      <option value="Pune" {% if location=='Pune' %}selected{% endif %}>Pune</option>
+  </select>
+</form>
+
+<!-- KPI Cards -->
+<div class="row mb-4">
+  <div class="col-md-3"><div class="kpi">Total HC: {{ total_hc }}</div></div>
+  <div class="col-md-3"><div class="kpi">Certified: {{ certified }}</div></div>
+  <div class="col-md-3"><div class="kpi">WFO: {{ wfo }}</div></div>
+  <div class="col-md-3"><div class="kpi">WFH: {{ wfh }}</div></div>
+</div>
+<div class="row mb-4">
+  <div class="col-md-3"><div class="kpi">Hybrid: {{ hybrid }}</div></div>
+  <div class="col-md-3"><div class="kpi">On Notice: {{ on_notice }}</div></div>
+</div>
+
+<!-- Charts -->
+<div class="row">
+  <div class="col-md-6"><div class="card p-3">{{ chart1|safe }}</div></div>
+  <div class="col-md-6"><div class="card p-3">{{ chart2|safe }}</div></div>
+</div>
+<div class="row mt-4">
+  <div class="col-md-6"><div class="card p-3">{{ chart3|safe }}</div></div>
+  <div class="col-md-6"><div class="card p-3">{{ chart4|safe }}</div></div>
+</div>
+
+<!-- Table -->
+<div class="row mt-4">
+  <div class="col-md-12">
+    <h4>Headcount Distribution (Location × Designation)</h4>
+    <div class="table-responsive">{{ table|safe }}</div>
+    <a href="/download/people" class="btn btn-success btn-sm mt-2">⬇ Download Excel</a>
+  </div>
+</div>
+{% endblock %}
